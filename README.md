@@ -735,10 +735,3 @@ Made with ❤️ by **Alpha Odiero**
 </div>
 
 
-echo "# kingstone." >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/alpha-odiero/kingstone..git
-git push -u origin main

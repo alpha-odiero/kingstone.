@@ -1,0 +1,6 @@
+{
+  "name": "Kingstone Restaurant",
+  "description": "Authentic Kenyan Flavours, Crafted with Passion. A premium, modern Kenyan culinary experience featuring custom meal builders, interactive digital menus, and seamless WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
