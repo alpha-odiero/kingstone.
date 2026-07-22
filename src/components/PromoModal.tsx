@@ -266,6 +266,10 @@ export default function PromoModal({ language, onNavigate }: PromoModalProps) {
                 <img
                   src={currentOffer.image}
                   alt={language === 'en' ? currentOffer.titleEn : currentOffer.titleSw}
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="600"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
@@ -306,7 +310,7 @@ export default function PromoModal({ language, onNavigate }: PromoModalProps) {
                 {/* Countdown Timer Grid (Urgency Generator) */}
                 <div className="bg-charcoal-800/80 border border-gold-500/10 rounded-xl p-2.5 sm:p-4 flex items-center justify-between gap-2 sm:gap-4">
                   <div className="flex items-center gap-1.5 sm:gap-2">
-                    <Clock className="h-4 w-4 sm:h-5 sm:w-5 text-gold-500 shrink-0 animate-pulse" />
+                    <Clock className="h-4 w-4 sm:h-5 sm:w-5 text-gold-500 shrink-0" />
                     <div>
                       <p className="text-[8px] sm:text-[10px] uppercase tracking-wider text-gray-400 font-bold">
                         {language === 'en' ? 'Limited Offer' : 'Toleo Maalum'}

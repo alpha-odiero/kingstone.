@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { Utensils, Mail, Send, Phone, MapPin, Facebook, Instagram, Twitter, Heart } from 'lucide-react';
+import { Mail, Send, Phone, MapPin, Facebook, Instagram, Twitter, Heart } from 'lucide-react';
 import { ABOUT_PAGE } from '../data';
 import { Language, TRANSLATIONS } from '../translations';
+
+const logoImage = new URL('../../assets/images/k logo.png', import.meta.url).href;
 
 interface FooterProps {
   language: Language;
@@ -34,6 +36,10 @@ export default function Footer({ language, onNavigate, onOpenReview }: FooterPro
         <img
           src={ABOUT_PAGE.images.primary}
           alt="Premium Charcoal Grilled Cuisine"
+          loading="lazy"
+          decoding="async"
+          width="1920"
+          height="1080"
           className="w-full h-full object-cover object-center filter opacity-30 mix-blend-overlay"
           referrerPolicy="no-referrer"
         />
@@ -48,19 +54,14 @@ export default function Footer({ language, onNavigate, onOpenReview }: FooterPro
           
           {/* Logo & Description */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-9 h-9 bg-gold-500 rounded-full flex items-center justify-center shadow-md">
-                <Utensils className="h-4.5 w-4.5 text-charcoal-900" />
-              </div>
-              <div>
-                <span className="font-sans font-extrabold text-lg tracking-tight text-white block">
-                  KINGSTONE
-                </span>
-                <span className="block text-[8px] tracking-widest text-gold-500 uppercase -mt-1 font-semibold">
-                  {language === 'en' ? 'RESTAURANT' : 'MGAHAWA'}
-                </span>
-              </div>
-            </div>
+            <img
+              src={logoImage}
+              alt="Kingstone Restaurant"
+              width="160"
+              height="48"
+              decoding="async"
+              className="h-14 w-auto"
+            />
             
             <p className="text-xs text-gray-400 leading-relaxed font-light">
               {language === 'en'

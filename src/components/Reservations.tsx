@@ -98,6 +98,10 @@ export default function Reservations({ language }: ReservationsProps) {
               <img
                 src={ABOUT_PAGE.images.tertiary}
                 alt="Dining Hall background"
+                loading="lazy"
+                decoding="async"
+                width="1920"
+                height="1080"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />

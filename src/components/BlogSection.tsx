@@ -84,6 +84,10 @@ export default function BlogSection({ language }: BlogSectionProps) {
                   <img
                     src={post.image}
                     alt={translated.title}
+                    loading="lazy"
+                    decoding="async"
+                    width="1200"
+                    height="600"
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />

@@ -101,6 +101,10 @@ export default function TestimonialsSection({ language }: TestimonialsSectionPro
                   <img
                     src={translatedCurrent.image}
                     alt={translatedCurrent.name}
+                    loading="lazy"
+                    decoding="async"
+                    width="200"
+                    height="200"
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
                   />

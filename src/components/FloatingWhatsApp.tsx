@@ -121,7 +121,6 @@ export default function FloatingWhatsApp({ language, activePage, onNavigate }: F
                   {/* Active Indicator dot */}
                   {isActive && (
                     <span className="absolute -top-0.5 -right-0.5 flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-charcoal-900 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-charcoal-900"></span>
                     </span>
                   )}

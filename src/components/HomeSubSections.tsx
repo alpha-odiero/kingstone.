@@ -117,7 +117,7 @@ export default function HomeSubSections({ onAddToCart, language, onNavigate }: H
                   <div className="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-gold-500/10 mt-3 text-[10px] sm:text-xs">
                     {/* Calories */}
                     <div className="flex items-center gap-1 text-gray-500 font-medium shrink-0">
-                      <Flame className="h-3.5 w-3.5 text-gold-600 animate-pulse" />
+                      <Flame className="h-3.5 w-3.5 text-gold-600" />
                       <span>{item.calories} kcal</span>
                     </div>
 
@@ -238,6 +238,10 @@ export default function HomeSubSections({ onAddToCart, language, onNavigate }: H
                 <img
                   src={KINGSTONE_DIFFERENCE.image}
                   alt={KINGSTONE_DIFFERENCE.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="900"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
@@ -269,6 +273,10 @@ export default function HomeSubSections({ onAddToCart, language, onNavigate }: H
           <img
             src={localImage('about page.jpg')}
             alt="Chef plating premium cuisine"
+            loading="lazy"
+            decoding="async"
+            width="1920"
+            height="1080"
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
@@ -314,6 +322,10 @@ export default function HomeSubSections({ onAddToCart, language, onNavigate }: H
                 <img
                   src={pG.image}
                   alt={pG.title}
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="900"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />

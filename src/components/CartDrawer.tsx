@@ -146,7 +146,7 @@ _Asante kwa kuagiza kutoka Kingstone! Tunatayarisha ladha yako halisi ya Kenya._
             {/* Header section */}
             <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-charcoal-900 text-white shrink-0">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="h-5 w-5 text-gold-500 animate-pulse" />
+                <ShoppingBag className="h-5 w-5 text-gold-500" />
                 <h3 className="font-sans font-bold text-base tracking-tight text-white uppercase">
                   {language === 'en' ? `Your Order Basket (${cart.length})` : `Kikapu cha Agizo (${cart.length})`}
                 </h3>
@@ -218,7 +218,7 @@ _Asante kwa kuagiza kutoka Kingstone! Tunatayarisha ladha yako halisi ya Kenya._
                           >
                             {/* Thumbnail */}
                             <div className="w-16 h-16 rounded-xl overflow-hidden bg-gray-200 shrink-0">
-                              <img src={image} alt={title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                              <img src={image} alt={title} loading="lazy" decoding="async" width="200" height="200" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                             </div>
 
                             {/* Item Information */}

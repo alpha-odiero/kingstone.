@@ -91,6 +91,10 @@ export default function ChefsSection({ language }: ChefsSectionProps) {
                   <img
                     src={chef.image}
                     alt={chef.name}
+                    loading="lazy"
+                    decoding="async"
+                    width="600"
+                    height="800"
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />

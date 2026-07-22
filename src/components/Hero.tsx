@@ -22,7 +22,12 @@ export default function Hero({ language, onNavigate }: HeroProps) {
         <img
           src={HERO_PAGE.backgroundImage}
           alt={HERO_PAGE.backgroundAlt}
-          className="w-full h-full object-cover object-center scale-105"
+          fetchPriority="high"
+          decoding="async"
+          width="1920"
+          height="1080"
+          className="w-full h-full object-cover object-center"
+          style={{ transform: 'translateZ(0)' }}
           referrerPolicy="no-referrer"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-900/80 to-charcoal-950/60" />

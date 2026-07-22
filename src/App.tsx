@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import HomeSubSections from './components/HomeSubSections';
@@ -123,16 +123,14 @@ export default function App() {
           setActivePage={setActivePage}
         />
 
-        {/* Dynamic Tab-based Page Rendering with Motion Fade Transition */}
+        {/* Dynamic Tab-based Page Rendering */}
         <div className="pt-20">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activePage}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25 }}
-            >
+          <motion.div
+            key={activePage}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          >
               {activePage === 'home' && (
                 <>
                   <Hero language={language} onNavigate={setActivePage} />
@@ -171,8 +169,7 @@ export default function App() {
               {activePage === 'contact' && (
                 <ContactSection language={language} />
               )}
-            </motion.div>
-          </AnimatePresence>
+          </motion.div>
         </div>
       </div>
 

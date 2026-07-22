@@ -605,6 +605,10 @@ export default function MenuSection({ onAddToCart, language }: MenuSectionProps)
                         <img
                           src={item.image}
                           alt={translateItem(language, item, 'name')}
+                          loading="lazy"
+                          decoding="async"
+                          width="800"
+                          height="600"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           referrerPolicy="no-referrer"
                         />
@@ -632,7 +636,7 @@ export default function MenuSection({ onAddToCart, language }: MenuSectionProps)
                         <div className="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-gold-500/10 mb-4 text-[10px] sm:text-xs">
                           {/* Calories */}
                           <div className="flex items-center gap-1 text-gray-500 font-medium shrink-0">
-                            <Flame className="h-3.5 w-3.5 text-gold-600 animate-pulse" />
+                            <Flame className="h-3.5 w-3.5 text-gold-600" />
                             <span>{item.calories} kcal</span>
                           </div>
 
@@ -733,6 +737,10 @@ export default function MenuSection({ onAddToCart, language }: MenuSectionProps)
                 <img
                   src={selectedDetailItem.image}
                   alt={translateItem(language, selectedDetailItem, 'name')}
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="600"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />

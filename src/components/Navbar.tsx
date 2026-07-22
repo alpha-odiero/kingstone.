@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ShoppingBag, Utensils, Globe } from 'lucide-react';
+import { Menu, X, ShoppingBag, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CartItem } from '../types';
 import { Language, TRANSLATIONS } from '../translations';
+
+const logoImage = new URL('../../assets/images/k logo.png', import.meta.url).href;
 
 interface NavbarProps {
   cart: CartItem[];
@@ -71,22 +73,19 @@ export default function Navbar({
         <div className="w-full px-4 sm:px-6 lg:px-12">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <div className="flex-shrink-0 flex items-center gap-1.5 sm:gap-2">
+            <div className="flex-shrink-0 flex items-center">
               <button
                 onClick={() => handleLinkClick('home')}
-                className="flex items-center gap-1.5 sm:gap-2 group cursor-pointer text-left bg-transparent border-none p-0 focus:outline-none"
+                className="flex items-center group cursor-pointer text-left bg-transparent border-none p-0 focus:outline-none"
               >
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gold-500 rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform shrink-0">
-                  <Utensils className="h-4 w-4 sm:h-5 sm:w-5 text-charcoal-900" />
-                </div>
-                <div>
-                  <span className="font-sans font-bold text-base sm:text-xl tracking-tight text-white group-hover:text-gold-500 transition-colors block leading-none sm:leading-tight">
-                    KINGSTONE
-                  </span>
-                  <span className="block text-[8px] sm:text-[10px] tracking-widest text-gold-500 uppercase font-medium">
-                    RESTAURANT
-                  </span>
-                </div>
+                <img
+                  src={logoImage}
+                  alt="Kingstone Restaurant"
+                  width="160"
+                  height="48"
+                  decoding="async"
+                  className="h-10 sm:h-12 w-auto group-hover:opacity-80 transition-opacity shrink-0"
+                />
               </button>
             </div>
 
@@ -107,7 +106,6 @@ export default function Navbar({
                     <span>{link.name}</span>
                     {link.id === 'menu' && (
                       <span className="relative flex h-2 w-2 ml-0.5 shrink-0">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-500 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-gold-500"></span>
                       </span>
                     )}
@@ -150,7 +148,7 @@ export default function Navbar({
               >
                 <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5" />
                 {totalCartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-red-600 text-white font-bold text-[9px] sm:text-xs w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center animate-pulse border border-charcoal-900">
+                  <span className="absolute -top-1 -right-1 bg-red-600 text-white font-bold text-[9px] sm:text-xs w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center border border-charcoal-900">
                     {totalCartCount}
                   </span>
                 )}
@@ -194,7 +192,6 @@ export default function Navbar({
                       <span>{link.name}</span>
                       {link.id === 'menu' && (
                         <span className="relative flex h-2.5 w-2.5 ml-0.5 shrink-0">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-500 opacity-75"></span>
                           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold-500"></span>
                         </span>
                       )}

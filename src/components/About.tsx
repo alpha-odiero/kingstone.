@@ -64,6 +64,10 @@ export default function About({ language }: AboutProps) {
                 <img
                   src={ABOUT_PAGE.images.primary}
                   alt="Kenyan Dining Sharing"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="1000"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
@@ -93,6 +97,10 @@ export default function About({ language }: AboutProps) {
                 <img
                   src={ABOUT_PAGE.images.secondary}
                   alt="Limuru Organic Farmland"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="800"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
@@ -106,6 +114,10 @@ export default function About({ language }: AboutProps) {
                 <img
                   src={ABOUT_PAGE.images.tertiary}
                   alt="Chef cooking with charcoal"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="1000"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />

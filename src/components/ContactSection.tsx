@@ -278,6 +278,10 @@ export default function ContactSection({ language }: ContactSectionProps) {
                   <img
                     src={ABOUT_PAGE.images.tertiary}
                     alt="Map styling visual"
+                    loading="lazy"
+                    decoding="async"
+                    width="1200"
+                    height="800"
                     className="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />

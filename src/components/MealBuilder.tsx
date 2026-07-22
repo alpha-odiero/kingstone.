@@ -208,7 +208,7 @@ export default function MealBuilder({ language, onAddCustomMealToCart }: MealBui
         }`}
       >
         <div className="aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 mb-3 relative">
-          <img src={item.img} alt={translated.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+          <img src={item.img} alt={translated.name} loading="lazy" decoding="async" width="800" height="600" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
           {isSelected && (
             <div className="absolute top-2 right-2 bg-gold-500 text-charcoal-900 rounded-full p-1 shadow-md">
               <Check className="h-3.5 w-3.5" />
@@ -569,6 +569,10 @@ export default function MealBuilder({ language, onAddCustomMealToCart }: MealBui
                 <img
                   src={detailOption.img}
                   alt={getTranslatedNameAndDesc(detailOption).name}
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="600"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
