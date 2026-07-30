@@ -143,7 +143,7 @@ export default function Hero({ language, onNavigate }: HeroProps) {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut', delay: 0.2 }}
-            className="relative order-1 lg:order-2 flex items-end justify-center lg:justify-end"
+            className="relative order-1 lg:order-2 flex items-end justify-center lg:justify-end hidden lg:flex"
           >
             {/* Decorative blobs */}
             <div className="absolute -top-10 -right-10 w-72 h-72 rounded-full bg-gold-500/15 blur-2xl" />
