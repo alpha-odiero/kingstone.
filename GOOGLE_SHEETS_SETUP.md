@@ -7,7 +7,7 @@ This document explains how to configure Google Sheets to automatically store res
 Web3Forms has built-in Google Sheets integration:
 
 1. Log in to your [Web3Forms Dashboard](https://dashboard.web3forms.com)
-2. Select your project using the access key: `e912d4ed-6a39-4e25-8c1d-623d1bd037a9`
+2. Select your project using the access key: ``
 3. Go to **Integrations** → **Google Sheets**
 4. Click **Connect to Google Sheets**
 5. Create two worksheets in your Google Sheet:

@@ -116,13 +116,18 @@ export default function App() {
     <div className="min-h-screen bg-cream-50 overflow-x-hidden selection:bg-gold-500 selection:text-charcoal-900 font-sans flex flex-col justify-between">
       <Toaster
         position="top-center"
+        containerStyle={{
+          top: '50%',
+          transform: 'translateY(-50%)',
+        }}
         toastOptions={{
           duration: 4000,
           style: {
-            borderRadius: '12px',
+            borderRadius: '14px',
             background: '#1F1F1F',
             color: '#fff',
-            fontSize: '14px',
+            fontSize: '16px',
+            padding: '14px 24px',
           },
           success: {
             iconTheme: { primary: '#D4AF37', secondary: '#fff' },
