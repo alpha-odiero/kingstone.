@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Send, Phone, MapPin, Facebook, Instagram, Twitter, Heart } from 'lucide-react';
+import { Mail, Send, Phone, MapPin, Facebook, Instagram, Twitter } from 'lucide-react';
 import { ABOUT_PAGE } from '../data';
 import { Language, TRANSLATIONS } from '../translations';
 
@@ -214,20 +214,14 @@ export default function Footer({ language, onNavigate, onOpenReview }: FooterPro
         </div>
 
         {/* Copyright Footer */}
-        <div className="flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 font-light mt-10">
+        <div className="flex flex-col items-center text-xs text-gray-500 font-light mt-10 text-center">
           <p>
             {language === 'en'
               ? '© 2026 Kingstone Restaurant. All Rights Reserved. Kenya.'
               : '© 2026 Kingstone Restaurant. Haki Zote Zimehifadhiwa. Kenya.'}
           </p>
-          <p className="flex items-center gap-1 mt-2 sm:mt-0">
-            {language === 'en'
-              ? 'Crafted with'
-              : 'Imetengenezwa kwa'}{' '}
-            <Heart className="h-3.5 w-3.5 text-gold-500 fill-gold-500" />{' '}
-            {language === 'en'
-              ? 'for Authentic Flavours.'
-              : 'kwa ajili ya Ladha Halisi.'}
+          <p className="mt-1">
+            {language === 'en' ? 'Created by Alpha Odiero' : 'Imeundwa na Alpha Odiero'}
           </p>
         </div>
 

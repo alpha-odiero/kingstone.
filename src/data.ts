@@ -3,9 +3,11 @@ import { MenuItem, Chef, Testimonial, GalleryItem, BlogPost } from './types';
 const localImage = (file: string) => new URL(`../assets/images/${file}`, import.meta.url).href;
 
 export const HERO_PAGE = {
-  backgroundImage: localImage('hly.png'),
+  backgroundImage: localImage('lpo.jpg'),
   backgroundAlt: 'Kingstone Hero Background',
 };
+
+export const HERO_RIGHT_IMAGE = localImage('herl.png');
 
 export const ABOUT_PAGE = {
   images: {

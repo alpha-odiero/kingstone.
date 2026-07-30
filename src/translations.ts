@@ -16,9 +16,24 @@ export interface TranslationSchema {
   // Hero Section
   heroSubtitle: string;
   heroTitle: string;
+  heroTitleLine1: string;
+  heroTitleLine2: string;
   heroTagline: string;
   heroBtnReserve: string;
   heroBtnMenu: string;
+  heroBtnPlay: string;
+
+  // Hero Feature Highlights
+  heroFeatureFresh: string;
+  heroFeatureDelivery: string;
+  heroFeatureReturns: string;
+  heroFeatureSecure: string;
+
+  // Promo Card
+  promoBadge: string;
+  promoTitle: string;
+  promoDesc: string;
+  promoBtn: string;
 
   // Quick Info & Features
   specialsTitle: string;
@@ -161,6 +176,54 @@ export interface TranslationSchema {
   cartSpecialInstructions: string;
   cartTotalLabel: string;
   cartBtnCheckout: string;
+
+  // Order Page
+  orderNav: string;
+  orderTitle: string;
+  orderPara: string;
+  orderFormName: string;
+  orderFormEmail: string;
+  orderFormPhone: string;
+  orderFormDelivery: string;
+  orderFormPickup: string;
+  orderFormAddress: string;
+  orderFormItems: string;
+  orderFormInstructions: string;
+  orderBtnSubmit: string;
+  orderBtnSending: string;
+  orderWhatsappBtn: string;
+  orderSuccess: string;
+
+  // Admin Dashboard
+  adminNav: string;
+  adminTitle: string;
+  adminReservations: string;
+  adminOrders: string;
+  adminStatsTotalRes: string;
+  adminStatsTodayRes: string;
+  adminStatsTotalOrders: string;
+  adminStatsPending: string;
+  adminStatsCompleted: string;
+  adminSearch: string;
+  adminFilterDate: string;
+  adminFilterStatus: string;
+  adminStatusPending: string;
+  adminStatusConfirmed: string;
+  adminStatusCompleted: string;
+  adminStatusNew: string;
+  adminStatusPreparing: string;
+  adminStatusReady: string;
+  adminStatusDelivered: string;
+  adminTableCustomer: string;
+  adminTablePhone: string;
+  adminTableEmail: string;
+  adminTableDate: string;
+  adminTableTime: string;
+  adminTableGuests: string;
+  adminTableItems: string;
+  adminTableAddress: string;
+  adminTableStatus: string;
+  adminNoData: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationSchema> = {
@@ -178,9 +241,22 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
 
     heroSubtitle: 'The Kingstone Difference',
     heroTitle: 'Authentic Taste, Hand-Crafted Luxury',
+    heroTitleLine1: 'Authentic Taste,',
+    heroTitleLine2: 'Hand-Crafted Luxury',
     heroTagline: 'Indulge in ancestral wood-smoked delicacies, rich Swahili spices, and crisp organic highlands greens, crafted by master chefs in the heart of Nairobi.',
     heroBtnReserve: 'Reserve Table',
     heroBtnMenu: 'Explore Menu',
+    heroBtnPlay: 'Our Kitchen Story',
+
+    heroFeatureFresh: 'Fresh Products',
+    heroFeatureDelivery: 'Fast Delivery',
+    heroFeatureReturns: 'Easy Returns',
+    heroFeatureSecure: 'Secure Payments',
+
+    promoBadge: 'Special Offer',
+    promoTitle: '10% Off First Order',
+    promoDesc: 'Use code KINGSTONE10',
+    promoBtn: 'Claim Offer',
 
     specialsTitle: 'Today’s Chef Specials',
     specialsSubtitle: 'Savor the masterfully curated signature tastes of the day.',
@@ -311,6 +387,52 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     cartSpecialInstructions: 'Special Instructions (Optional)',
     cartTotalLabel: 'Estimated Order Total:',
     cartBtnCheckout: 'Order via WhatsApp',
+
+    orderNav: 'Order Now',
+    orderTitle: 'Place Your Order',
+    orderPara: 'Fill in your details and let us know what you\'d like. We\'ll confirm your order shortly.',
+    orderFormName: 'Full Name',
+    orderFormEmail: 'Email Address',
+    orderFormPhone: 'Phone Number',
+    orderFormDelivery: 'Delivery',
+    orderFormPickup: 'Pickup',
+    orderFormAddress: 'Delivery Address',
+    orderFormItems: 'Ordered Items',
+    orderFormInstructions: 'Special Instructions',
+    orderBtnSubmit: 'Submit Order',
+    orderBtnSending: 'Submitting Order...',
+    orderWhatsappBtn: 'Continue to WhatsApp',
+    orderSuccess: 'Order placed successfully.',
+
+    adminNav: 'Admin',
+    adminTitle: 'Admin Dashboard',
+    adminReservations: 'Reservations',
+    adminOrders: 'Orders',
+    adminStatsTotalRes: 'Total Reservations',
+    adminStatsTodayRes: 'Today\'s Reservations',
+    adminStatsTotalOrders: 'Total Orders',
+    adminStatsPending: 'Pending Orders',
+    adminStatsCompleted: 'Completed Orders',
+    adminSearch: 'Search',
+    adminFilterDate: 'Filter by Date',
+    adminFilterStatus: 'Filter by Status',
+    adminStatusPending: 'Pending',
+    adminStatusConfirmed: 'Confirmed',
+    adminStatusCompleted: 'Completed',
+    adminStatusNew: 'New',
+    adminStatusPreparing: 'Preparing',
+    adminStatusReady: 'Ready',
+    adminStatusDelivered: 'Delivered',
+    adminTableCustomer: 'Customer',
+    adminTablePhone: 'Phone',
+    adminTableEmail: 'Email',
+    adminTableDate: 'Date',
+    adminTableTime: 'Time',
+    adminTableGuests: 'Guests',
+    adminTableItems: 'Items',
+    adminTableAddress: 'Address',
+    adminTableStatus: 'Status',
+    adminNoData: 'No data available.',
   },
   sw: {
     home: 'Nyumbani',
@@ -326,9 +448,22 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
 
     heroSubtitle: 'UHURU WA UKWELI WA MAPISHI',
     heroTitle: 'Urithi Halisi wa Kenya Ukikutana na Anasa ya Kisasa',
+    heroTitleLine1: 'Urithi Halisi wa Kenya',
+    heroTitleLine2: 'Anasa ya Kisasa',
     heroTagline: 'Furahia vyakula vya asili vya moshi wa kuni, viungo tajiri vya Waswahili, na mboga safi za asili za nyanda za juu, vilivyotayarishwa na wapishi wataalamu katikati ya jiji la Nairobi.',
     heroBtnReserve: 'Hifadhi Meza',
     heroBtnMenu: 'Chunguza Menyu',
+    heroBtnPlay: 'Hadithi ya Jiko Letu',
+
+    heroFeatureFresh: 'Bidhaa Safi',
+    heroFeatureDelivery: 'Uwasilishaji Haraka',
+    heroFeatureReturns: 'Kurudisha Rahisi',
+    heroFeatureSecure: 'Malipo Salama',
+
+    promoBadge: 'Ofa Maalum',
+    promoTitle: 'Punguzo 10% Agizo la Kwanza',
+    promoDesc: 'Tumia neno KINGSTONE10',
+    promoBtn: 'Dai Ofa',
 
     specialsTitle: 'Maalum ya Mpishi Leo',
     specialsSubtitle: 'Onja ladha maalum zilizoratibiwa kwa ustadi za siku.',
@@ -459,6 +594,52 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     cartSpecialInstructions: 'Maagizo Maalum (Hiari)',
     cartTotalLabel: 'Jumla ya Makadirio ya Agizo:',
     cartBtnCheckout: 'Agiza kupitia WhatsApp',
+
+    orderNav: 'Agiza Mtandaoni',
+    orderTitle: 'Weka Agizo Lako',
+    orderPara: 'Jaza maelezo yako na utujulishe unachotaka. Tutathibitisha agizo lako hivi punde.',
+    orderFormName: 'Jina Kamili',
+    orderFormEmail: 'Anwani ya Barua Pepe',
+    orderFormPhone: 'Nambari ya Simu',
+    orderFormDelivery: 'Usafirishaji',
+    orderFormPickup: 'Kuchukua',
+    orderFormAddress: 'Anwani ya Usafirishaji',
+    orderFormItems: 'Vitu Vilivyoagizwa',
+    orderFormInstructions: 'Maelekezo Maalum',
+    orderBtnSubmit: 'Wasilisha Agizo',
+    orderBtnSending: 'Inawasilisha Agizo...',
+    orderWhatsappBtn: 'Endelea kwa WhatsApp',
+    orderSuccess: 'Agizo limesajiliwa kwa mafanikio.',
+
+    adminNav: 'Wasimamizi',
+    adminTitle: 'Dashibodi ya Wasimamizi',
+    adminReservations: 'Uhifadhi',
+    adminOrders: 'Maagizo',
+    adminStatsTotalRes: 'Jumla ya Uhifadhi',
+    adminStatsTodayRes: 'Uhifadhi wa Leo',
+    adminStatsTotalOrders: 'Jumla ya Maagizo',
+    adminStatsPending: 'Maagizo Yanasubiri',
+    adminStatsCompleted: 'Maagizo Yamekamilika',
+    adminSearch: 'Tafuta',
+    adminFilterDate: 'Chuja kwa Tarehe',
+    adminFilterStatus: 'Chuja kwa Hali',
+    adminStatusPending: 'Inasubiri',
+    adminStatusConfirmed: 'Imethibitishwa',
+    adminStatusCompleted: 'Imekamilika',
+    adminStatusNew: 'Mpya',
+    adminStatusPreparing: 'Inaandaliwa',
+    adminStatusReady: 'Iko Tayari',
+    adminStatusDelivered: 'Imewasilishwa',
+    adminTableCustomer: 'Mteja',
+    adminTablePhone: 'Simu',
+    adminTableEmail: 'Barua Pepe',
+    adminTableDate: 'Tarehe',
+    adminTableTime: 'Saa',
+    adminTableGuests: 'Wageni',
+    adminTableItems: 'Vitu',
+    adminTableAddress: 'Anwani',
+    adminTableStatus: 'Hali',
+    adminNoData: 'Hakuna data inayopatikana.',
   }
 };
 

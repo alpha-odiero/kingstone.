@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
+import { Toaster } from 'react-hot-toast';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import HomeSubSections from './components/HomeSubSections';
@@ -12,6 +13,7 @@ import TestimonialsSection from './components/TestimonialsSection';
 import Reservations from './components/Reservations';
 import BlogSection from './components/BlogSection';
 import ContactSection from './components/ContactSection';
+import OrderPage from './components/OrderPage';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -112,6 +114,24 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-cream-50 overflow-x-hidden selection:bg-gold-500 selection:text-charcoal-900 font-sans flex flex-col justify-between">
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 4000,
+          style: {
+            borderRadius: '12px',
+            background: '#1F1F1F',
+            color: '#fff',
+            fontSize: '14px',
+          },
+          success: {
+            iconTheme: { primary: '#D4AF37', secondary: '#fff' },
+          },
+          error: {
+            iconTheme: { primary: '#ef4444', secondary: '#fff' },
+          },
+        }}
+      />
       <div>
         {/* Sticky Header Navbar */}
         <Navbar
@@ -168,6 +188,10 @@ export default function App() {
 
               {activePage === 'contact' && (
                 <ContactSection language={language} />
+              )}
+
+              {activePage === 'orders' && (
+                <OrderPage language={language} />
               )}
           </motion.div>
         </div>

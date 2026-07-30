@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ShoppingBag, Globe } from 'lucide-react';
+import { Menu, X, ShoppingBag, Globe, Search, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CartItem } from '../types';
 import { Language, TRANSLATIONS } from '../translations';
@@ -35,6 +35,7 @@ export default function Navbar({
     { id: 'build-meal', name: t.buildMeal },
     { id: 'gallery', name: t.gallery },
     { id: 'reservations', name: t.reservations },
+    { id: 'orders', name: t.orderNav },
     { id: 'blog', name: t.blog },
     { id: 'contact', name: t.contact },
   ];
@@ -89,18 +90,18 @@ export default function Navbar({
               </button>
             </div>
 
-            {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center gap-1 xl:gap-2 lg:ml-auto lg:mr-6">
+            {/* Desktop Navigation Links — Centered */}
+            <div className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2 gap-0.5 xl:gap-1">
               {navLinks.map((link) => {
                 const isActive = activePage === link.id;
                 return (
                   <button
                     key={link.id}
                     onClick={() => handleLinkClick(link.id)}
-                    className={`relative px-1.5 py-1.5 lg:text-xs xl:text-sm xl:px-3 xl:py-2 font-medium tracking-wide rounded-md transition-all duration-200 cursor-pointer whitespace-nowrap flex items-center gap-1 ${
+                    className={`relative px-2 xl:px-3 py-2 text-xs xl:text-sm font-medium tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap flex items-center gap-1 ${
                       isActive
-                        ? 'text-gold-500 bg-white/5 border border-gold-500/25'
-                        : 'text-gray-300 hover:text-white hover:bg-white/5'
+                        ? 'text-gold-500'
+                        : 'text-gray-300 hover:text-white'
                     }`}
                   >
                     <span>{link.name}</span>
@@ -109,14 +110,38 @@ export default function Navbar({
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-gold-500"></span>
                       </span>
                     )}
+                    {/* Active underline indicator */}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute bottom-0 left-2 right-2 h-0.5 bg-gold-500 rounded-full"
+                        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                      />
+                    )}
                   </button>
                 );
               })}
             </div>
 
-            {/* Cart, Language Switcher & Mobile Hamburger */}
-            <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
-              {/* Language Switcher Button Option */}
+            {/* Right-side Icons: Search, User, Cart, Language, Hamburger */}
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+              {/* Search */}
+              <button
+                className="hidden sm:flex p-2 rounded-full text-gray-400 hover:text-gold-500 hover:bg-white/5 transition-colors cursor-pointer"
+                aria-label="Search"
+              >
+                <Search className="h-4 w-4 sm:h-5 sm:w-5" />
+              </button>
+
+              {/* User Account */}
+              <button
+                className="hidden sm:flex p-2 rounded-full text-gray-400 hover:text-gold-500 hover:bg-white/5 transition-colors cursor-pointer"
+                aria-label="Account"
+              >
+                <User className="h-4 w-4 sm:h-5 sm:w-5" />
+              </button>
+
+              {/* Language Switcher */}
               <div className="flex items-center gap-0.5 sm:gap-1 bg-white/10 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full border border-white/10 shrink-0">
                 <Globe className="hidden xs:inline-block h-3.5 w-3.5 text-gold-500 shrink-0" />
                 <button
@@ -139,7 +164,7 @@ export default function Navbar({
                 </button>
               </div>
 
-              {/* Basket */}
+              {/* Cart */}
               <button
                 id="cart-toggle-btn"
                 onClick={onOpenCart}
@@ -154,6 +179,7 @@ export default function Navbar({
                 )}
               </button>
 
+              {/* Mobile Hamburger */}
               <button
                 id="mobile-nav-toggle"
                 onClick={() => setIsOpen(!isOpen)}

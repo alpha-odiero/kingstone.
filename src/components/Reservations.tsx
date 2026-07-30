@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
-import { Calendar, Users, Clock, GlassWater, Crown, CheckCircle2 } from 'lucide-react';
+import React, { useState, useCallback } from 'react';
+import { Calendar, Users, Clock, GlassWater, Crown, CheckCircle2, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ReservationData } from '../types';
+import toast from 'react-hot-toast';
+import { ReservationData, ReservationRecord } from '../types';
 import { ABOUT_PAGE } from '../data';
 import { Language, TRANSLATIONS } from '../translations';
+import { useWeb3Form } from '../hooks/useWeb3Form';
+import { saveReservation } from '../utils/adminData';
 import Confetti from './Confetti';
 
 interface ReservationsProps {
@@ -22,10 +25,16 @@ export default function Reservations({ language }: ReservationsProps) {
     specialRequests: '',
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const t = TRANSLATIONS[language];
+
+  const { isSubmitting, submit } = useWeb3Form({
+    subject: language === 'en' ? 'New Reservation - Kingstone Restaurant' : 'Uhifadhi Mpya - Kingstone Restaurant',
+    fromName: formData.name || 'Guest',
+    successMessage: 'Reservation submitted successfully.',
+    errorMessage: 'Something went wrong. Please try again.',
+  });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -35,24 +44,7 @@ export default function Reservations({ language }: ReservationsProps) {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.phone || !formData.email || !formData.date) {
-      alert(language === 'en' 
-        ? 'Please fill out all mandatory fields before booking.' 
-        : 'Tafadhali jaza sehemu zote za lazima kabla ya kuhifadhi.');
-      return;
-    }
-
-    setIsSubmitting(true);
-    // Simulate booking save delay
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 1500);
-  };
-
-  const handleReset = () => {
+  const handleReset = useCallback(() => {
     setFormData({
       name: '',
       phone: '',
@@ -64,6 +56,42 @@ export default function Reservations({ language }: ReservationsProps) {
       specialRequests: '',
     });
     setIsSuccess(false);
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.phone || !formData.email || !formData.date) {
+      toast.error(language === 'en' 
+        ? 'Please fill out all mandatory fields before booking.' 
+        : 'Tafadhali jaza sehemu zote za lazima kabla ya kuhifadhi.');
+      return;
+    }
+
+    const record: ReservationRecord = {
+      id: `res_${Date.now()}`,
+      ...formData,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    };
+
+    const ok = await submit({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      'Reservation Date': formData.date,
+      'Reservation Time': formData.time,
+      'Number of Guests': formData.guests,
+      'Special Requests': formData.specialRequests,
+      _honeypot: '',
+      _autoresponse: language === 'en'
+        ? `Thank you ${formData.name} for your reservation at Kingstone Restaurant!\n\nDate: ${formData.date}\nTime: ${formData.time}\nGuests: ${formData.guests}\n\nWe look forward to serving you.`
+        : `Asante ${formData.name} kwa uhifadhi wako katika Kingstone Restaurant!\n\nTarehe: ${formData.date}\nSaa: ${formData.time}\nWageni: ${formData.guests}\n\nTunatarajia kukuhudumia.`,
+    });
+
+    if (ok) {
+      saveReservation(record);
+      setIsSuccess(true);
+    }
   };
 
   return (
@@ -291,11 +319,11 @@ export default function Reservations({ language }: ReservationsProps) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 bg-gold-500 hover:bg-gold-600 disabled:opacity-50 text-charcoal-900 font-bold rounded-xl transition-all duration-200 shadow-lg text-sm uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-4 bg-gold-500 hover:bg-gold-600 disabled:opacity-60 disabled:cursor-not-allowed text-charcoal-900 font-bold rounded-xl transition-all duration-200 shadow-lg text-sm uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2"
               >
-                {isSubmitting 
-                  ? (language === 'en' ? 'Booking Table...' : 'Kuhifadhi Meza...') 
-                  : (language === 'en' ? 'Confirm Table Booking' : 'Thibitisha Uwekaji Akiba')}
+                {isSubmitting ? (
+                  <><Loader2 className="h-4 w-4 animate-spin" /> {language === 'en' ? 'Sending Reservation...' : 'Inatuma Uhifadhi...'}</>
+                ) : (language === 'en' ? 'Confirm Table Booking' : 'Thibitisha Uwekaji Akiba')}
               </button>
             </form>
           </div>

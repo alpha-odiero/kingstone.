@@ -81,3 +81,37 @@ export interface ReservationData {
   occasion: string;
   specialRequests: string;
 }
+
+export type ReservationStatus = 'pending' | 'confirmed' | 'completed';
+
+export interface ReservationRecord extends ReservationData {
+  id: string;
+  status: ReservationStatus;
+  createdAt: string;
+}
+
+export interface OrderData {
+  customerName: string;
+  email: string;
+  phone: string;
+  deliveryType: 'delivery' | 'pickup';
+  deliveryAddress: string;
+  items: { name: string; quantity: number; price: number }[];
+  specialInstructions: string;
+}
+
+export type OrderStatus = 'new' | 'preparing' | 'ready' | 'delivered';
+
+export interface OrderRecord extends OrderData {
+  id: string;
+  status: OrderStatus;
+  createdAt: string;
+}
+
+export interface AdminStats {
+  totalReservations: number;
+  todayReservations: number;
+  totalOrders: number;
+  pendingOrders: number;
+  completedOrders: number;
+}

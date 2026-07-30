@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, Send, MessageSquare, CheckCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, MessageSquare, CheckCircle, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import toast from 'react-hot-toast';
 import { ABOUT_PAGE } from '../data';
 import { Language, TRANSLATIONS } from '../translations';
+import { useWeb3Form } from '../hooks/useWeb3Form';
+import { CONTACT_WEB3FORMS_ACCESS_KEY } from '../utils/web3forms';
 
 interface ContactSectionProps {
   language: Language;
@@ -16,10 +19,17 @@ export default function ContactSection({ language }: ContactSectionProps) {
     message: '',
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const t = TRANSLATIONS[language];
+
+  const { isSubmitting, submit } = useWeb3Form({
+    subject: language === 'en' ? 'Contact Inquiry - Kingstone Restaurant' : 'Maswali - Kingstone Restaurant',
+    fromName: formData.name || 'Guest',
+    successMessage: language === 'en' ? 'Message sent successfully.' : 'Ujumbe umetumwa kwa mafanikio.',
+    errorMessage: 'Something went wrong. Please try again.',
+    accessKey: CONTACT_WEB3FORMS_ACCESS_KEY,
+  });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -28,21 +38,27 @@ export default function ContactSection({ language }: ContactSectionProps) {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
-      alert(language === 'en'
+      toast.error(language === 'en'
         ? 'Please fill out all mandatory fields before sending your message.'
         : 'Tafadhali jaza sehemu zote za lazima kabla ya kutuma ujumbe wako.');
       return;
     }
 
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    const ok = await submit({
+      name: formData.name,
+      email: formData.email,
+      subject: formData.subject,
+      message: formData.message,
+      _honeypot: '',
+    });
+
+    if (ok) {
       setIsSuccess(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 1200);
+    }
   };
 
   return (
@@ -248,12 +264,13 @@ export default function ContactSection({ language }: ContactSectionProps) {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-3 bg-gold-500 hover:bg-gold-600 disabled:opacity-50 text-charcoal-900 font-bold rounded-xl shadow-md transition-all duration-200 text-xs tracking-wider uppercase flex items-center justify-center gap-1.5 cursor-pointer border-none"
+                      className="w-full py-3 bg-gold-500 hover:bg-gold-600 disabled:opacity-60 disabled:cursor-not-allowed text-charcoal-900 font-bold rounded-xl shadow-md transition-all duration-200 text-xs tracking-wider uppercase flex items-center justify-center gap-1.5 cursor-pointer border-none"
                     >
-                      <Send className="h-4 w-4" />
-                      {isSubmitting 
-                        ? (language === 'en' ? 'Sending Message...' : 'Inatuma Ujumbe...') 
-                        : (language === 'en' ? 'Send Direct Inquiry' : 'Tuma Ombi la Moja kwa Moja')}
+                      {isSubmitting ? (
+                        <><Loader2 className="h-4 w-4 animate-spin" /> {language === 'en' ? 'Sending...' : 'Inatuma...'}</>
+                      ) : (
+                        <><Send className="h-4 w-4" /> {language === 'en' ? 'Send Direct Inquiry' : 'Tuma Ombi la Moja kwa Moja'}</>
+                      )}
                     </button>
                   </form>
                 )}
