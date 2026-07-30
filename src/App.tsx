@@ -115,7 +115,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-cream-50 overflow-x-hidden selection:bg-gold-500 selection:text-charcoal-900 font-sans flex flex-col justify-between">
       <Toaster
-        position="top-right"
+        position="top-center"
         toastOptions={{
           duration: 4000,
           style: {

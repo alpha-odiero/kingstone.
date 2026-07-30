@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
-import { X, Plus, Minus, Trash2, ShoppingBag, MessageSquare, Truck, Store, MapPin } from 'lucide-react';
+import { X, Plus, Minus, Trash2, ShoppingBag, MessageSquare, Truck, Store, MapPin, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CartItem } from '../types';
 import { ABOUT_PAGE } from '../data';
 import { Language } from '../translations';
+import { useWeb3Form } from '../hooks/useWeb3Form';
+import { ORDER_WEB3FORMS_ACCESS_KEY } from '../utils/web3forms';
+import { saveOrder } from '../utils/adminData';
+import { OrderRecord } from '../types';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -28,10 +32,19 @@ export default function CartDrawer({
 }: CartDrawerProps) {
   // Checkout Details State
   const [customerName, setCustomerName] = useState('');
+  const [email, setEmail] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [deliveryType, setDeliveryType] = useState<'Delivery' | 'Pickup'>('Delivery');
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [specialInstructions, setSpecialInstructions] = useState('');
+
+  const { isSubmitting, submit } = useWeb3Form({
+    subject: language === 'en' ? 'New Order - Kingstone Restaurant' : 'Agizo Jipya - Kingstone Restaurant',
+    fromName: customerName || 'Customer',
+    successMessage: language === 'en' ? 'Order placed successfully!' : 'Agizo limesajiliwa!',
+    errorMessage: 'Something went wrong. Please try again.',
+    accessKey: ORDER_WEB3FORMS_ACCESS_KEY,
+  });
 
   // Calculate Overall Cart Total
   const calculateCartTotal = () => {
@@ -42,6 +55,66 @@ export default function CartDrawer({
   };
 
   const overallTotal = calculateCartTotal();
+
+  const handleOrderNow = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!customerName || !phoneNumber || !email) {
+      alert(language === 'en'
+        ? 'Please fill out your Name, Email, and Phone Number before ordering.'
+        : 'Tafadhali jaza Jina lako, Barua Pepe, na Nambari ya Simu kabla ya kuagiza.');
+      return;
+    }
+
+    if (deliveryType === 'Delivery' && !deliveryAddress) {
+      alert(language === 'en'
+        ? 'Please fill out your Delivery Address for delivery orders.'
+        : 'Tafadhali jaza Anwani yako ya Usafirishaji kwa maagizo ya usafirishaji.');
+      return;
+    }
+
+    const validItems = cart.map((item) => {
+      const name = item.menuItem ? item.menuItem.name : (language === 'en' ? 'Custom Meal Plate' : 'Sahani Maalum ya Mlo');
+      const price = item.menuItem ? item.menuItem.price : item.customMeal?.totalPrice || 0;
+      return { name, quantity: item.quantity, price };
+    });
+
+    const record: OrderRecord = {
+      id: `order_${Date.now()}`,
+      customerName: customerName.trim(),
+      email: email.trim(),
+      phone: phoneNumber.trim(),
+      deliveryType: deliveryType.toLowerCase() as 'delivery' | 'pickup',
+      deliveryAddress: deliveryAddress.trim(),
+      items: validItems,
+      specialInstructions: specialInstructions.trim(),
+      status: 'new',
+      createdAt: new Date().toISOString(),
+    };
+
+    const ok = await submit({
+      'Customer Name': customerName,
+      Email: email,
+      Phone: phoneNumber,
+      'Delivery/Pickup': deliveryType,
+      'Delivery Address': deliveryAddress,
+      'Ordered Items': validItems.map((i) => `${i.name} x${i.quantity}`).join(', '),
+      'Special Instructions': specialInstructions,
+      _honeypot: '',
+      _autoresponse: language === 'en'
+        ? `Hi ${customerName},\n\nThank you for your order at Kingstone Restaurant!\n\nItems: ${validItems.map((i) => `${i.name} x${i.quantity}`).join(', ')}\nType: ${deliveryType}\n\nWe will contact you shortly at ${phoneNumber} to confirm.`
+        : `Habari ${customerName},\n\nAsante kwa agizo lako katika Kingstone Restaurant!\n\nVitu: ${validItems.map((i) => `${i.name} x${i.quantity}`).join(', ')}\nAina: ${deliveryType === 'Delivery' ? 'Kusafirishiwa' : 'Kuchukua'}\n\nTutawasiliana nawe hivi punde kwa ${phoneNumber}.`,
+    });
+
+    if (ok) {
+      saveOrder(record);
+      onClearCart();
+      onClose();
+      if (onCheckout) {
+        onCheckout();
+      }
+    }
+  };
 
   const handleWhatsAppCheckout = (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,6 +190,8 @@ _Asante kwa kuagiza kutoka Kingstone! Tunatayarisha ladha yako halisi ya Kenya._
 
     // Open WhatsApp URL in a new tab
     window.open(whatsappUrl, '_blank');
+    onClearCart();
+    onClose();
     if (onCheckout) {
       onCheckout();
     }
@@ -266,7 +341,7 @@ _Asante kwa kuagiza kutoka Kingstone! Tunatayarisha ladha yako halisi ya Kenya._
                   </div>
 
                   {/* Checkout Details Form */}
-                  <form onSubmit={handleWhatsAppCheckout} className="space-y-4 pt-6 border-t border-gray-100">
+                  <div className="space-y-4 pt-6 border-t border-gray-100">
                     <h4 className="text-xs uppercase font-bold text-gray-400 tracking-wider">
                       {language === 'en' ? 'Delivery details' : 'Maelezo ya Usafirishaji'}
                     </h4>
@@ -297,6 +372,21 @@ _Asante kwa kuagiza kutoka Kingstone! Tunatayarisha ladha yako halisi ya Kenya._
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         placeholder={language === 'en' ? 'e.g. +254 712 345 678' : 'Mfano: +254 712 345 678'}
+                        className="block w-full px-3.5 py-2.5 bg-cream-50 rounded-xl text-xs border border-gold-500/10 focus:outline-none focus:ring-1 focus:ring-gold-500 text-charcoal-900 font-sans"
+                      />
+                    </div>
+
+                    {/* Email */}
+                    <div>
+                      <label className="block text-[10px] font-semibold uppercase text-gray-400 tracking-wider mb-1.5">
+                        {language === 'en' ? 'Email *' : 'Barua Pepe *'}
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="e.g. john@example.com"
                         className="block w-full px-3.5 py-2.5 bg-cream-50 rounded-xl text-xs border border-gold-500/10 focus:outline-none focus:ring-1 focus:ring-gold-500 text-charcoal-900 font-sans"
                       />
                     </div>
@@ -375,7 +465,7 @@ _Asante kwa kuagiza kutoka Kingstone! Tunatayarisha ladha yako halisi ya Kenya._
                         className="block w-full px-3.5 py-2 bg-cream-50 rounded-xl text-xs border border-gold-500/10 focus:outline-none focus:ring-1 focus:ring-gold-500 text-charcoal-900 placeholder-gray-400 font-sans"
                       />
                     </div>
-                  </form>
+                  </div>
                 </>
               )}
             </div>
@@ -392,14 +482,28 @@ _Asante kwa kuagiza kutoka Kingstone! Tunatayarisha ladha yako halisi ya Kenya._
                   </span>
                 </div>
 
-                <button
-                  onClick={handleWhatsAppCheckout}
-                  disabled={!customerName || !phoneNumber || (deliveryType === 'Delivery' && !deliveryAddress)}
-                  className="w-full py-3.5 bg-[#25D366] hover:bg-[#20ba5a] disabled:opacity-40 text-white font-bold rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer text-xs sm:text-sm uppercase tracking-wider border-none"
-                >
-                  <MessageSquare className="h-4.5 w-4.5" />
-                  {language === 'en' ? 'Order via WhatsApp' : 'Agiza kupitia WhatsApp'}
-                </button>
+                <div className="flex flex-col gap-2">
+                  <button
+                    onClick={handleOrderNow}
+                    disabled={isSubmitting}
+                    className="w-full py-3.5 bg-gold-500 hover:bg-gold-600 disabled:opacity-60 disabled:cursor-not-allowed text-charcoal-900 font-bold rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer text-xs sm:text-sm uppercase tracking-wider border-none"
+                  >
+                    {isSubmitting ? (
+                      <><Loader2 className="h-4 w-4 animate-spin" /> {language === 'en' ? 'Sending...' : 'Inatuma...'}</>
+                    ) : (
+                      <><ShoppingBag className="h-4.5 w-4.5" /> {language === 'en' ? 'Order Now' : 'Agiza Sasa'}</>
+                    )}
+                  </button>
+
+                  <button
+                    onClick={handleWhatsAppCheckout}
+                    disabled={!customerName || !phoneNumber || (deliveryType === 'Delivery' && !deliveryAddress)}
+                    className="w-full py-3.5 bg-[#25D366] hover:bg-[#20ba5a] disabled:opacity-40 text-white font-bold rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer text-xs sm:text-sm uppercase tracking-wider border-none"
+                  >
+                    <MessageSquare className="h-4.5 w-4.5" />
+                    {language === 'en' ? 'Order via WhatsApp' : 'Agiza kupitia WhatsApp'}
+                  </button>
+                </div>
               </div>
             )}
           </motion.div>
